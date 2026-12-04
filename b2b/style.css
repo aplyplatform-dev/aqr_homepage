@@ -512,14 +512,55 @@ input[type="number"] { -moz-appearance: textfield; }
 }
 
 /* === Loading Indicator === */
-.loading-indicator {
+/* ── 전송 중 전체화면 덮개 ─────────────────────────────────────
+   script.js 가 #loadingIndicator 의 display 를 직접 바꾸므로(flex/none),
+   가운데 정렬은 flex 대신 transform 으로 한다. display 값이 무엇이든 동작한다. */
+.submit-overlay {
   display: none;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  margin-top: 1rem;
-  color: #6b7280;
-  font-size: 0.88rem;
+  position: fixed;
+  inset: 0;
+  z-index: 1080;
+  background: rgba(17, 24, 39, 0.55);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  margin: 0;
+}
+
+.submit-overlay__box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% - 2.5rem);
+  max-width: 320px;
+  padding: 2rem 1.5rem;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.submit-overlay__spinner {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 1rem;
+  border: 3px solid #e5e7eb;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.submit-overlay__text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #111827;
+  word-break: keep-all;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submit-overlay__spinner { animation: submit-overlay-fade 1.2s ease-in-out infinite; }
+  @keyframes submit-overlay-fade { 50% { opacity: 0.35; } }
 }
 
 /* === Spinner === */

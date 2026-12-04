@@ -310,10 +310,6 @@
           <!-- 제출 버튼 -->
           <div class="submit-wrap">
             <button type="submit" class="btn-submit" id="submitBtn" disabled>제출하기</button>
-            <div id="loadingIndicator" class="loading-indicator">
-              <div class="spinner"></div>
-              <span>전송 중...</span>
-            </div>
           </div>
 
         </form>
@@ -419,5 +415,15 @@
   <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
   <script src="script.js?v=20261112_01"></script>
 
+<!-- 전송 중 전체화면 덮개.
+     body 직속이어야 한다 — 폼 안에 두면 조상의 transform 때문에 position:fixed 가
+     뷰포트가 아니라 그 조상을 기준으로 잡혀 화면을 다 덮지 못한다.
+     script.js 는 id 로 찾으므로 위치가 바뀌어도 그대로 동작한다. -->
+<div id="loadingIndicator" class="submit-overlay" role="alert" aria-live="assertive" aria-busy="true">
+  <div class="submit-overlay__box">
+    <div class="submit-overlay__spinner" aria-hidden="true"></div>
+    <p class="submit-overlay__text">신청중입니다. 잠시만 기다려 주세요.</p>
+  </div>
+</div>
 </body>
 </html>

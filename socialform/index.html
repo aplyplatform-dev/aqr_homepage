@@ -244,10 +244,6 @@
                 <button type="submit" class="btn btn-submit" id="submitBtn">
                   신청하기
                 </button>
-                <div id="loadingIndicator" style="display:none; margin-top:1rem;">
-                  <span class="spinner-border spinner-border-sm" style="color:#fff;"></span>
-                  <span style="color:#fff; font-size:0.9rem; margin-left:0.5rem;">전송 중...</span>
-                </div>
               </div>
 
             </form>
@@ -423,6 +419,16 @@
 
   <script src="script.js?v=20260617_01"></script>
 
+<!-- 전송 중 전체화면 덮개.
+     body 직속이어야 한다 — 폼 안에 두면 조상의 transform 때문에 position:fixed 가
+     뷰포트가 아니라 그 조상을 기준으로 잡혀 화면을 다 덮지 못한다.
+     script.js 는 id 로 찾으므로 위치가 바뀌어도 그대로 동작한다. -->
+<div id="loadingIndicator" class="submit-overlay" role="alert" aria-live="assertive" aria-busy="true">
+  <div class="submit-overlay__box">
+    <div class="submit-overlay__spinner" aria-hidden="true"></div>
+    <p class="submit-overlay__text">신청중입니다. 잠시만 기다려 주세요.</p>
+  </div>
+</div>
 </body>
 
 </html>
