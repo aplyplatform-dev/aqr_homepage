@@ -594,14 +594,33 @@ input[type="number"] { -moz-appearance: textfield; }
 }
 
 .result-box.success {
-  background: rgba(20, 83, 45, 0.35);
-  border: 1px solid rgba(134, 239, 172, 0.38);
-  color: #bbf7d0;
+  background: rgba(20, 83, 45, 0.85);
+  border: 1px solid rgba(134, 239, 172, 0.5);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+}
+
+/* 성공 박스 안의 글자는 모두 흰색. 자식에 색을 따로 준 규칙(.result-sub 등)이
+   있어도 덮이도록 자손 전체를 지정한다. */
+.result-box.success,
+.result-box.success * {
+  color: #ffffff;
+}
+
+.result-box.success a { color: #ffffff; text-decoration: underline; }
+
+/* 카드가 사라진 뒤 배경 사진 위에 바로 놓이므로 글자가 묻히지 않게 그림자를 준다 */
+.result-box.success .result-title,
+.result-box.success .result-sub {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
 .result-box.error {
-  background: rgba(127, 29, 29, 0.35);
-  border: 1px solid rgba(252, 165, 165, 0.38);
+  background: rgba(127, 29, 29, 0.85);
+  border: 1px solid rgba(252, 165, 165, 0.5);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   color: #fecaca;
 }
 

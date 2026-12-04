@@ -611,6 +611,9 @@ window.addEventListener('load', function() {
     submitForm(formData, function(data) {
           if (data.success) {
             form.style.display = 'none';
+            /* 신청이 끝나면 입력 카드째로 감춘다. 결과 박스는 카드 밖에 있어 그대로 남는다. */
+            var formCard = document.querySelector('.form-card');
+            if (formCard) formCard.style.display = 'none';
             resultSuccess.style.display = 'block';
             resultSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
           } else {
