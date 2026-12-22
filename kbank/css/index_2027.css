@@ -1,0 +1,310 @@
+/* ==========================================================================
+   동행복권 : 간편 QR계좌이체 안내 (2027)
+   Figma 내보내기의 절대좌표(top) 배치를 걷어내고 일반 문서 흐름으로 재구성.
+   남아 있는 position:absolute 는 '그림 한 덩어리' 안쪽뿐이다 (.doc-head, .art-steps).
+   ========================================================================== */
+
+:root {
+  --purple: #4d2cff;
+  --blue: #0066ff;
+  --dark: #4d4d4d;
+  --bold: "Gmarket Sans TTF-Bold", Helvetica, sans-serif;
+  --medium: "Gmarket Sans TTF-Medium", Helvetica, sans-serif;
+  --panel-radius: 30px;
+}
+
+body {
+  background-color: #e2ddff;
+  margin: 0;
+  padding-top: 48px;
+  word-break: keep-all;
+}
+
+.AQR {
+  width: 595px;
+  margin: 0 auto;
+  background-color: #e2ddff;
+  overflow: hidden;
+  transform-origin: top left;
+}
+
+/* ── 머리말 ──────────────────────────────────────────────────────────────
+   제목·밑줄·QR 카드가 서로 겹쳐 놓인 한 장의 그림이라 이 상자 안에서만
+   절대좌표를 쓴다. 바깥에서 보면 높이 252px 짜리 블록 하나다. */
+.doc-head { position: relative; height: 252px; }
+.doc-head > * { position: absolute; }
+
+.doc-head .text-wrapper-13 {
+  top: 3px; left: 409px; width: 182px; height: 28px; margin: 0;
+  display: flex; justify-content: center;
+  font-family: "Gmarket Sans TTF-Medium", Helvetica; font-weight: 500;
+  color: #000; font-size: 13px; text-align: center; line-height: 55px; white-space: nowrap;
+}
+.doc-head .rectangle-7 {
+  top: 44px; left: 416px; width: 139px; height: 138px;
+  background-color: var(--purple); border-radius: 15px; border: 3px solid;
+}
+.doc-head .QR-5 { top: 50px; left: 422px; width: 128px; height: 127px; object-fit: cover; }
+.doc-head .QR {
+  top: 62px; left: 17px; width: 492px; height: 120px; margin: 0;
+  font-family: var(--bold); font-weight: 700; color: transparent;
+  font-size: 40px; line-height: 60px;
+}
+.doc-head .QR .text-wrapper { color: var(--purple); }
+.doc-head .QR .span { color: #000; font-size: 28px; }
+.doc-head .line { top: 164px; left: 16px; width: 296px; height: 10px; }
+.doc-head .rectangle {
+  top: 191px; left: 404px; width: 166px; height: 31px;
+  background-color: var(--purple); border-radius: 15px; border: 3px solid;
+}
+.doc-head .text-wrapper-14,
+.doc-head .text-wrapper-14-1 {
+  height: 55px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--bold); font-weight: 700; font-size: 10px;
+  text-align: center; line-height: 55px; white-space: nowrap;
+}
+.doc-head .text-wrapper-14 { top: 181px; left: 418px; color: #fff; }
+.doc-head .text-wrapper-14-1 { top: 211px; left: 414px; color: var(--purple); }
+
+/* ── 흰 패널 공통 ───────────────────────────────────────────────────────── */
+.panel,
+.faq-box,
+.product-info {
+  box-sizing: border-box;
+  margin: 0 24px;
+  background-color: #fff;
+  border-radius: var(--panel-radius);
+  border: 0.5px dashed #777;
+}
+
+/* ── 본문 1~3 섹션 ──────────────────────────────────────────────────────── */
+.panel { padding: 16px 16px 24px; }
+
+.sec + .sec {
+  margin-top: 11px;
+  padding-top: 11px;
+  border-top: 1px solid #d9d9d9;
+}
+
+.sec-badge {
+  display: inline-block;
+  padding: 0 7px 0 5px;
+  background-color: var(--purple);
+  color: #fff;
+  font-family: var(--bold); font-weight: 700;
+  font-size: 15px; line-height: 26px;
+  white-space: nowrap;
+}
+
+.sec-text {
+  margin: 14px 0 0 0;
+  font-family: var(--bold); font-weight: 700;
+  color: #000; font-size: 15px; line-height: 30px;
+}
+/* 1. 목적 — 두 문장을 다른 섹션의 줄 간격(30px)과 같게 붙인다 */
+.sec-text + .sec-text { margin-top: 0; }
+.sec-text-accent { font-weight: 400; color: var(--blue); }
+.sec-text-accent .text-wrapper-3 { font-weight: 700; color: var(--blue); }
+
+/* ── 3단계 절차 그림 ─────────────────────────────────────────────────────
+   겹쳐 놓인 아이콘 16개라 이 상자 안에서만 절대좌표를 쓴다. SVG 한 장과 같다. */
+.art-steps { position: relative; height: 118px; margin-top: 12px; }
+.art-steps > * { position: absolute; margin: 0; }
+.art-steps .qr-2,
+.art-steps .image-2 { object-fit: cover; }
+.art-steps .ellipse-2,
+.art-steps .ellipse-3 { border: 1px dashed #007bff; border-radius: 10.5px; }
+.art-steps .ellipse-6 { background-color: #fff; border-radius: 4px/5px; }
+.art-steps .group-4 .ellipse-8 {
+  position: absolute; top: 12px; left: 48px; width: 13px; height: 18px;
+  background-color: #fff; border-radius: 6.75px/8.82px;
+}
+.art-steps .group-4 .image-4 { position: absolute; top: 1px; left: 0; width: 82px; height: 66px; }
+.art-steps .group-4 .text-wrapper-23,
+.art-steps .group-8 .text-wrapper-50 {
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  font-family: var(--bold); font-weight: 700;
+  color: #000; font-size: 10px; text-align: center; line-height: 15px; white-space: nowrap;
+}
+.art-steps .group-4 .text-wrapper-23 { top: 13px; left: 48px; width: 12px; height: 16px; }
+.art-steps .group-8 .text-wrapper-50 { width: 15.43px; height: 19.09px; }
+.art-steps .group-7 { background-image: url(../assets/image-320-1@2x.png); background-size: cover; background-position: 50% 50%; }
+.art-steps .group-7 .ellipse-10,
+.art-steps .group-7 .ellipse-11 {
+  position: absolute; top: 19px; width: 11px; height: 14px;
+  background-color: #fff; border-radius: 5.71px/7.14px;
+}
+.art-steps .group-7 .ellipse-10 { left: 31px; }
+.art-steps .group-7 .ellipse-11 { left: 23px; }
+.art-steps .text-wrapper-22 {
+  height: 15px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--bold); font-weight: 700; color: #000;
+  font-size: 8px; text-align: center; line-height: 15px; white-space: nowrap;
+}
+.art-steps .text-wrapper-16,
+.art-steps .text-wrapper-17,
+.art-steps .text-wrapper-19 {
+  font-family: var(--bold); font-weight: 700; font-size: 11px; white-space: nowrap;
+}
+.art-steps .text-wrapper-16 { color: #bd0fdc; line-height: 15px; }
+.art-steps .text-wrapper-17 { color: #be10dd; line-height: 15px; }
+.art-steps .text-wrapper-19 { color: var(--dark); line-height: 20px; }
+
+/* ── FAQ ────────────────────────────────────────────────────────────────── */
+.faq { margin-top: 30px; }
+.faq-title {
+  margin: 0 0 5px 31px;
+  font-family: var(--bold); font-weight: 700;
+  color: var(--purple); font-size: 35px; line-height: 1;
+}
+.faq-box { padding: 16px 4px 16px 7px; }
+.faq-row,
+.faq-notice-box { padding-left: 9px; }
+
+.faq-notice-box {
+  margin: 0 0 20px;
+  box-sizing: content-box;
+  width: 509px;
+  overflow: hidden;
+  font-family: var(--medium); font-weight: 400; color: #000;
+}
+.faq-notice-title {
+  color: var(--purple); font-family: var(--bold); font-weight: 700;
+  font-size: 15px; line-height: 1.5; margin-bottom: 10px;
+}
+.faq-notice-body {
+  background-color: #fff; padding: 2px;
+  font-size: 12.5px; color: #000; line-height: 1.75; word-break: keep-all;
+}
+.faq-notice-cite {
+  border: 2px dotted #be10dd; border-radius: 1px;
+  padding: 16px 2px; margin: 4px 0;
+  font-size: 12px; font-weight: 700; color: #000;
+  line-height: 1; text-align: center;
+}
+
+.faq-item + .faq-item,
+.faq-footnote {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #d9d9d9;
+}
+
+.faq-row { display: flex; align-items: flex-start; gap: 10px; }
+.faq-row + .faq-row { margin-top: 12px; }
+
+.faq-badge {
+  flex: 0 0 36px;
+  height: 25px;
+  background-color: var(--purple);
+  color: #fff;
+  font-family: var(--bold); font-weight: 700;
+  font-size: 18px; line-height: 25px; text-align: center;
+}
+.faq-badge-a { background-color: var(--dark); }
+
+.faq-q {
+  margin: 0;
+  font-family: var(--bold); font-weight: 700;
+  color: #000; font-size: 15px; line-height: 25px;
+}
+.faq-a { flex: 1 1 auto; min-width: 0; }
+.faq-a > p { margin: 0; color: #000; }
+.faq-a > p + p,
+.faq-a > * + * { margin-top: 8px; }
+
+.faq-a .a-md    { font-family: var(--medium); font-weight: 400; font-size: 12px; line-height: 20px; }
+.faq-a .a-md25  { font-family: var(--medium); font-weight: 400; font-size: 12px; line-height: 25px; }
+.faq-a .a-bold  { font-family: var(--bold);   font-weight: 400; font-size: 12px; line-height: 20px; }
+.faq-a .a-bold25{ font-family: var(--bold);   font-weight: 400; font-size: 12px; line-height: 25px; }
+.faq-a .a-13md  { font-family: var(--medium); font-weight: 500; font-size: 13px; line-height: 21px; }
+.faq-a .a-13bold{ font-family: var(--bold);   font-weight: 400; font-size: 13px; line-height: 20px; }
+.faq-a .a-14    { font-family: var(--bold);   font-weight: 400; font-size: 14px; line-height: 20px; }
+
+/* 답변 안의 강조 구분 (Figma 가 쓰던 span 클래스 그대로) */
+.faq-a .text-wrapper-36 { font-family: var(--medium); font-weight: 500; }
+.faq-a .text-wrapper-37 { font-family: var(--bold);   font-weight: 700; }
+.faq-a .text-wrapper-3  { font-family: var(--bold);   font-weight: 700; }
+.faq-a .text-wrapper-4  { font-family: var(--medium); font-weight: 500; }
+
+.faq-a .fig-wide { display: block; width: 346px; height: 163px; max-width: 100%; }
+.faq-a .fig-box {
+  display: inline-block; border: 0.5px dashed #ccc; line-height: 0;
+}
+.faq-a .fig-box img { width: 436px; height: 189px; max-width: 100%; }
+
+.faq-footnote {
+  margin-bottom: 0;
+  padding-left: 45px;
+  font-family: var(--bold); font-weight: 700;
+  color: #000; font-size: 12px; line-height: 25px;
+}
+
+/* ── 상품안내 ───────────────────────────────────────────────────────────── */
+.product-info {
+  margin-top: 24px;
+  padding: 20px;
+  background-color: #f8f7ff;
+  border: 1px solid #d0c8f8;
+  border-radius: 12px;
+  font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+}
+.product-info-title {
+  font-size: 17px; font-weight: 700; color: var(--purple);
+  margin: 0 0 12px; padding-bottom: 8px;
+  border-bottom: 2px solid var(--purple); line-height: 1.4;
+}
+.product-info-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 13px; color: #111; background-color: #fff;
+  border-radius: 8px; overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+}
+.product-info-table th,
+.product-info-table td {
+  padding: 7px 10px; border-bottom: 1px solid #e8e4fc;
+  vertical-align: top; line-height: 1.5;
+}
+.product-info-table th {
+  background-color: #f0eeff; font-weight: 600; color: var(--purple);
+  white-space: nowrap; width: 85px; text-align: left;
+}
+.product-info-table tbody tr:last-child th,
+.product-info-table tbody tr:last-child td { border-bottom: none; }
+.product-info-list { margin: 0; padding-left: 14px; }
+.product-info-list li { margin-bottom: 3px; }
+.product-info-list li:last-child { margin-bottom: 0; }
+.product-info-note { font-size: 12px; color: #666; }
+
+/* ── 꼬리말 ─────────────────────────────────────────────────────────────── */
+.compliance-text {
+  margin: 10px 25px 0 0;
+  text-align: right;
+  font-family: "Pretendard", "Noto Sans KR", sans-serif;
+  font-size: 13px; color: #000; line-height: 1.4;
+}
+.logos {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; padding: 14px 0 28px;
+}
+.logo-x-mark {
+  font-family: "Pretendard", sans-serif; font-weight: 700; font-size: 12px; color: #000;
+}
+
+/* 3단계 절차 그림 — 조각별 좌표 (그림 상자 기준) */
+.art-steps .image-9{top:0px;left:406px;width:37px;height:28px;}
+.art-steps .qr-2{top:7px;left:104px;width:69px;height:74px;}
+.art-steps .image-2{top:13px;left:31px;width:63px;height:63px;}
+.art-steps .group-4{top:14px;left:241px;width:84px;height:66px;}
+.art-steps .group-7{top:20px;left:431px;width:71px;height:62px;}
+.art-steps .group-2{top:27px;left:90px;width:24px;height:34px;}
+.art-steps .ellipse-2{top:36px;left:193px;width:21px;height:21px;}
+.art-steps .ellipse-3{top:36px;left:353px;width:21px;height:21px;}
+.art-steps .group-8{top:36px;left:457px;width:17px;height:19px;}
+.art-steps .text-wrapper-22{top:38px;left:97px;}
+.art-steps .ellipse-6{top:40px;left:98px;width:8px;height:10px;}
+.art-steps .vector-2{top:42px;left:199px;width:10px;height:9px;}
+.art-steps .vector-3{top:42px;left:359px;width:10px;height:9px;}
+.art-steps .text-wrapper-19{top:93px;left:34px;width:170px;height:20px;}
+.art-steps .text-wrapper-16{top:96px;left:211px;width:190px;height:15px;}
+.art-steps .text-wrapper-17{top:96px;left:402px;width:120px;height:15px;}
