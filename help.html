@@ -459,20 +459,63 @@
           <li class="row justify-content-around mb-0">
             <div class="col-12 col-md-6 order-md-2 mt-4">
               <p class="lead"><span class="step-circle step-circle-sm">1</span> 엑셀 파일을 아래의 모습과 같이 준비해 주세요.
-                <img src="./assets/img/xls_upload_1_ex.png" class="img-fluid" border="0" alt="대량 등록용 엑셀 양식 예시">
-                  <pre>
-                  <code class="language-pug" style="font-size:12px">
-B 컬럼: 계좌번호 [필수 / 숫자]
-C 컬럼: 은행명 [필수]
-D 컬럼: 예금주 [필수]
-E 컬럼: 계좌별명 [필수]
-F 컬럼: 예금주명 일부 감추기 여부 [선택 / 대문자 Y (기본값: N)]
-G 컬럼: 계좌정보 표시만료 일시 [선택 / 2023-08-08 15:30:12]
-H 컬럼: 템플릿 종류 [선택 / 기본, 결혼, 부의, 기타 축하 (기본값: 기본)]
-I 컬럼: 링크 버튼 [선택 / (제목,URL)]
-                  </code>
-                  </pre>
+                <img src="./assets/img/xls_upload_1_ex.png" class="img-fluid" border="0" alt="대량 등록용 엑셀 양식 예시 (클릭하면 원래 크기로 보기)"
+                  data-toggle="modal" data-target="#xlsExampleModal" style="cursor:zoom-in;">
               </p>
+              <div class="table-responsive">
+                <table class="table table-sm table-bordered text-small bulk-table mb-2" style="font-size:13px;">
+                  <caption class="text-small pt-2" style="caption-side:bottom; font-size:12px;">컬럼의 순서는 상관없습니다.</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" style="width:42%;">컬럼명</th>
+                      <th scope="col" style="width:16%;">필수 여부</th>
+                      <th scope="col">입력 형식 &middot; 예시</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row" class="font-weight-normal">계좌번호</th>
+                      <td><b>필수</b></td>
+                      <td>숫자</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="font-weight-normal">은행명</th>
+                      <td><b>필수</b></td>
+                      <td>&ndash;</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="font-weight-normal">예금주</th>
+                      <td><b>필수</b></td>
+                      <td>&ndash;</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="font-weight-normal">계좌별명</th>
+                      <td><b>필수</b></td>
+                      <td>&ndash;</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="font-weight-normal">예금주명 일부 감추기 여부</th>
+                      <td>선택</td>
+                      <td>대문자 <code>Y</code> (기본값 <code>N</code>)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="font-weight-normal">계좌정보 표시만료 일시</th>
+                      <td>선택</td>
+                      <td><code>2023-08-08 15:30:12</code></td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="font-weight-normal">링크 버튼</th>
+                      <td>선택</td>
+                      <td><code>(제목,URL)</code></td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="font-weight-normal">테마</th>
+                      <td>선택</td>
+                      <td><code>(기본 | 카페 | 오피스 | 숲 | 파스텔 | 시티 나이트)</code> 택 1 (기본값 <code>기본</code>)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
               <BR>
               <p class="lead"><span class="step-circle step-circle-sm">2</span> '파일 선택' 버튼을 클릭하여 엑셀파일을 선택하세요.</p>
               <BR>
@@ -1564,6 +1607,24 @@ I 컬럼: 링크 버튼 [선택 / (제목,URL)]
         <div class="modal-body" id="contact_privacy_body_content"></div>
         <div class="modal-footer">
           <button class="btn btn-success" type="button" data-dismiss="modal">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4 : 대량 등록용 엑셀 양식 예시 이미지 원본 크기 보기 -->
+  <div class="modal fade" id="xlsExampleModal" tabindex="-1" role="dialog" aria-labelledby="xlsExampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="xlsExampleModalLabel">대량 등록용 엑셀 양식 예시</h5>
+          <button class="close" type="button" data-dismiss="modal" aria-label="Close"><span
+              aria-hidden="true">×</span></button>
+        </div>
+        <div class="modal-body text-center" style="overflow:auto;">
+          <img src="./assets/img/xls_upload_1_ex.png" style="max-width:none;" border="0"
+            alt="대량 등록용 엑셀 양식 예시 (원래 크기)">
         </div>
       </div>
     </div>

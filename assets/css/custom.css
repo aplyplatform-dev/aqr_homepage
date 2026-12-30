@@ -259,3 +259,11 @@ h1, h2, h3, h4, h5, h6,
   .press-flow__row { animation: none; }
   .press-flow__row + .press-flow__row { display: none; }
 }
+
+/* help.html — 대량 등록용 엑셀 양식 표 */
+.bulk-table,
+.bulk-table th,
+.bulk-table td { border-color: #1c8b7e; }
+.bulk-table th,
+.bulk-table td { text-align: center; vertical-align: middle; }
+.bulk-table thead th { background-color: #1c8b7e; color: #fff; }
