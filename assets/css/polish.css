@@ -35,6 +35,18 @@ h1, h2, h3,
   text-wrap: balance;
 }
 
+/* theme.js 의 mrSticky 버그 보정.
+   updateNavProperties() 가 네비의 "현재" computed position 을 보고 절대배치 여부를
+   판단하는데, 스크롤로 .position-fixed 가 붙은 상태에서 resize 가 들어오면
+   position 이 fixed 라서 "절대배치 아님"으로 뒤집힌다. 그러면 updateCss() 가
+   .navbar-container 에 min-height 를 인라인으로 박아버리고, 그 흰 띠는 최상단으로
+   돌아와도 남는다. 네비는 다시 투명해지는데 띠 위에 올라앉아 흰 로고가 사라진다.
+   모바일은 스크롤할 때마다 주소창이 접혔다 펴지며 resize 가 떠서 거의 항상 걸린다.
+   이 네 페이지의 네비는 항상 히어로 위에 겹쳐 놓는 구조라 띠가 필요 없다. */
+.navbar-container {
+  min-height: 0 !important;
+}
+
 /* 어두운 히어로 위의 로고는 흰색(logo-aqr2)으로 바꿨다. 옆의 ® 도 같이 맞춘다.
    스크롤해서 흰 네비게이션으로 바뀌면(.position-fixed) 다시 틸로 되돌린다. */
 .navbar-brand + sup {
