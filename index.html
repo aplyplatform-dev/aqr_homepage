@@ -87,24 +87,7 @@
       accent-color: #1c8b7e;
     }
 
-    /* 제목만 브랜드 틸. body / span / div / h6 까지 틸이라 본문·목록이 전부
-       같은 색으로 깔리면서 위계가 사라져 있었다. 본문은 theme 의 먹색으로 돌린다. */
-    h2,
-    h3,
-    h4,
-    h5,
-    .h1,
-    .h2,
-    .h3,
-    .h4,
-    .h5 {
-      color: #1c8b7e;
-    }
-
-    /* FAQ 질문은 펼침 제목 겸 링크다 — 틸 유지 */
-    .accordion-item > a h6 {
-      color: #1c8b7e;
-    }
+    /* 제목 색·크기는 assets/css/home.css 가 맡는다 (먹색 제목 + .accent 만 틸) */
 
     /* AQR-BELL Promo Banner */
     .banner-aqr-bell {
@@ -381,6 +364,7 @@
   ]
 }
   </script>
+  <link href="assets/css/home.css?v=20261231_02" rel="stylesheet" type="text/css" media="all" />
   </head>
 
 <body>
@@ -401,7 +385,7 @@
       <div class="container">
         <nav class="navbar navbar-expand-lg">
           <a class="navbar-brand m-0" href="index.html">
-          <img class="navbar-logo navbar-logo-light" src="assets/img/logo-aqr2.png" alt="AQR" />
+          <img class="navbar-logo navbar-logo-light" src="assets/img/logo-aqr1.png" alt="AQR" />
           <img class="navbar-logo navbar-logo-dark" src="assets/img/logo-aqr1.png" alt="AQR" />            
           </a>
           <sup class="navbar-logo-light" style="vertical-align: 9px;height:9px;">
@@ -428,19 +412,21 @@
   <div class="main-container">
 
     <!-- top -->
-    <section class="bg-dark overflow-hidden">
-      <img alt="Image" src="assets/img/back2.jpg?v=20261108_01" class="bg-image opacity-40" />
+    <section class="aqr-hero overflow-hidden">
       <div class="container">
         <div class="row align-items-center">
-          <div class="col-12 col-md-5 mb-5 mb-md-0 text-center text-sm-left position-relative">
-            <h1 class="h1 font-weight-bolder mt-2 hero-title">The QR of QRs.<br />The Link of Links.</h1>
-            <span class="lead mb-1" data-aos="fade-up" data-aos-delay="30" style="color:#fff;">간편 송금 &middot; 다양한 페이 &middot; SNS
+          <div class="col-12 col-lg-7 mb-5 mb-lg-0 text-center text-sm-left position-relative">
+            <span class="aqr-eyebrow" data-aos="fade-up">AQR&reg; 간편 입금요청</span>
+            <h1 class="hero-display mt-2 hero-title">The QR of QRs.<br /><span class="accent">The Link of Links.</span></h1>
+            <span class="lead mb-1" data-aos="fade-up" data-aos-delay="30">간편 송금 &middot; 다양한 페이 &middot; SNS
               링크.</span>
-            <span class="lead mb-0" data-aos="fade-up" data-aos-delay="50" style="color:#fff;">QR 하나로.</span>
-            <a href="//aplx.link/register" class="btn btn-success btn-lg rounded-pill shadow mt-4" data-aos="fade-up"
-              data-aos-delay="70" id="btn_register_in_hero">무료로 사용하기</a>
+            <span class="lead mb-0" data-aos="fade-up" data-aos-delay="50">QR 하나로.</span>
+            <div class="mt-4 d-flex flex-wrap align-items-center justify-content-center justify-content-sm-start" style="gap:1.5rem;" data-aos="fade-up" data-aos-delay="70">
+              <a href="//aplx.link/register" class="btn btn-success btn-lg" id="btn_register_in_hero">무료로 사용하기</a>
+              <a href="#url_detail" class="aqr-textlink" id="btn_go_to_use_detail_in_hero">사용방법 보기 <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
           </div>
-          <div class="col-12 col-md-7 py-3">
+          <div class="col-12 col-lg-5 py-3">
             <div class="row d-flex align-items-center justify-content-center" data-aos="zoom-in" data-aos-delay="500">
               <div class="col-11 col-sm-8 p-0"><img src="assets/img/top_1.png" class="img-fluid shadow" alt="AQR 서비스 화면 예시" /></div>
               <div class="col-sm-2 p-0">
@@ -455,42 +441,30 @@
       </div>
     </section>
 
-    <!-- space with border -->
-    <section class="bg-white fullwidth-split">
-      <div class="container-fluid">
-        <div class="row no-gutters">
-          <div class="col-lg-5 fullwidth-split-text border-right"></div>
-          <div class="col-lg-7 fullwidth-split-image"></div>
-        </div>
-      </div>
-    </section>
 
-    <section class="bg-white py-2">
-      <div class="container-fluid">
+    <section class="bg-white aqr-stat-strip">
+      <div class="container">
         <div class="row justify-content-center">
-          <div class="col-12 col-md-7">
-            <h2 class="display-5 text-center" data-aos="fade-up" data-aos-delay="100"><b>여러 QR과 링크를 하나로</b></h2>
-            <span class="lead text-center" data-aos="fade-up" data-aos-delay="200"><b>2초에 1명 사용 중.</b></span>
-            <div data-aos="fade-up">
-              <h6 class="text-center">써놓은 계좌번호와 다양한 페이를 QR 하나로.</h6>
-              <h6 class="text-center">SNS &middot; QR메뉴 &middot; 영수증 리뷰도 QR 하나에.</h6>
-              <h6 class="text-center">가입비 <i class="fa-solid fa-x mr-3"></i>유지비 <i class="fa-solid fa-x mr-3"></i>수수료 <i
-                  class="fa-solid fa-x"></i></h6>
-            </div>
+          <div class="col-12 col-md-9 text-center aqr-stat-head">
+            <h2 class="display-5" data-aos="fade-up" data-aos-delay="100">여러 QR과 링크를 <span class="accent">하나로</span></h2>
+            <span class="lead" data-aos="fade-up" data-aos-delay="200"><span class="aqr-stat-num">2초</span>에 1명 사용 중.</span>
+          </div>
+        </div>
+        <div class="aqr-stat-grid">
+          <div class="aqr-stat" data-aos="fade-up">
+            <h6>써놓은 계좌번호와 다양한 페이를 QR 하나로.</h6>
+          </div>
+          <div class="aqr-stat" data-aos="fade-up" data-aos-delay="80">
+            <h6>SNS &middot; QR메뉴 &middot; 영수증 리뷰도 QR 하나에.</h6>
+          </div>
+          <div class="aqr-stat" data-aos="fade-up" data-aos-delay="160">
+            <h6>가입비 <i class="fa-solid fa-x mr-3"></i>유지비 <i class="fa-solid fa-x mr-3"></i>수수료 <i
+                class="fa-solid fa-x"></i></h6>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- space with border -->
-    <section class="bg-white fullwidth-split">
-      <div class="container-fluid">
-        <div class="row no-gutters">
-          <div class="col-lg-5 fullwidth-split-text border-right"></div>
-          <div class="col-lg-7 fullwidth-split-image"></div>
-        </div>
-      </div>
-    </section>
 
     <section class="bg-white fullwidth-split">
       <div class="container-fluid">
@@ -533,23 +507,14 @@
       </div>
     </section>
 
-    <!-- space with border -->
-    <section class="bg-white fullwidth-split">
-      <div class="container-fluid">
-        <div class="row no-gutters">
-          <div class="col-lg-5 fullwidth-split-text border-right"></div>
-          <div class="col-lg-7 fullwidth-split-image"></div>
-        </div>
-      </div>
-    </section>
 
     <section class="bg-white fullwidth-split">
       <div class="container-fluid">
         <div class="row no-gutters">
           <div class="col-12 col-lg-5 fullwidth-split-text pt-2 pb-1 border-right">
             <div class="col-12 col-sm-10">
-              <div class="h2 display-5 text-center text-sm-left" data-aos="fade-up" data-aos-delay="100"><b>AQR<sup style="font-size:14px;vertical-align: 6px;">®</sup>, 이렇게
-                  사용하세요.</b>
+              <div class="h2 display-5 text-center text-sm-left" data-aos="fade-up" data-aos-delay="100">AQR<sup style="font-size:14px;vertical-align: 6px;">®</sup>, <span class="accent">이렇게
+                  사용하세요.</span>
               </div>
               <span class="lead text-center text-sm-left" data-aos="fade-up" data-aos-delay="200">#송금결제 #중고거래 #모금 #팝업스토어
                 #행사</span>
@@ -603,24 +568,17 @@
 
      -->
     
-    <section class="bg-white fullwidth-split">
-      <div class="container-fluid">
-        <div class="row no-gutters">
-          <div class="col-lg-5 fullwidth-split-text border-right"></div>
-          <div class="col-lg-7 fullwidth-split-image"></div>
-        </div>
-      </div>
-    </section>
 
     <!-- 안심하세요 -->
-    <section>
+    <section class="aqr-band">
+      <div class="aqr-wordmark" aria-hidden="true">AQR</div>
       <div class="container">
         <div class="row justify-content-center text-center">
           <div class="col-12 col-md-8 col-lg-7">
             <div data-aos="zoom-in" data-aos-delay="100">
-              <i class="fa-solid fa-lock display-5 text-success mb-3"></i>
+              <i class="fa-solid fa-lock display-5 mb-3"></i>
             </div>
-            <h2 class="display-5" data-aos="fade-up" data-aos-delay="100"><b>안심하세요</b></h2>
+            <h2 class="display-5" data-aos="fade-up" data-aos-delay="100">안심하세요</h2>
             <span class="lead" data-aos="fade-up" data-aos-delay="200">AQR<sup
                 style="font-size:12px;">®</sup> 서비스의 계좌정보는 암호화되어 있습니다.</span>
           </div>
@@ -635,7 +593,7 @@
             <div data-aos="zoom-in" data-aos-delay="100" style="margin-bottom: 30px;">
               <img src="assets/img/lotto645.svg" width="110px" alt="로또 6/45">
             </div>            
-            <h2 class="display-5" data-aos="fade-up" data-aos-delay="100"><b>로또 판매점 공식 결제 환경</b></h2>
+            <h2 class="display-5" data-aos="fade-up" data-aos-delay="100">로또 판매점 <span class="accent">공식 결제 환경</span></h2>
             <span class="lead" data-aos="fade-up" data-aos-delay="200">AQR<sup
                 style="font-size:12px;">®</sup>은 전국 로또 판매점에서 사용 중입니다.</span>
           </div>
@@ -677,14 +635,11 @@
       </div>
     </section>
     <!-- 로또 판매점 도입 보도 인용 (2026.09 보도, 가로 자동 흐름) -->
-    <section class="bg-white pt-0">
-      
-    </section>
 
     <!-- 위젯 서비스 -->
     <section class="bg-white">
       <div class="container">
-        <div class="row justify-content-center text-center flex-row-reverse">
+        <div class="row justify-content-center text-left flex-row-reverse">
 
           <div class="col-md-6 col-lg-6 mb-5">
             <div id="carousel_custom" class="carousel slide" data-ride="carousel" data-interval="2000">
@@ -700,9 +655,9 @@
           </div>
 
           <div class="col-md-6 col-lg-6">
-            <h2 class="display-5" data-aos="fade-up" data-aos-delay="100"><b>AQR<sup style="font-size:14px;vertical-align: 6px;">®</sup> 위젯</b></h2>
+            <h2 class="display-5" data-aos="fade-up" data-aos-delay="100">AQR<sup style="font-size:14px;vertical-align: 6px;">®</sup> <span class="accent">위젯</span></h2>
             <span class="lead" data-aos="fade-up" data-aos-delay="200">쇼핑몰이나 자사 서비스 화면에 계좌정보 표기 대신<br>PG 없이 계좌이체를 받고 싶을 때</span>
-            <div class="card w-75 mx-auto mt-5 text-left" data-aos="fade-up">
+            <div class="card aqr-numbered w-100 mt-4 mb-4 text-left" data-aos="fade-up">
               <ul class="list-group list-group-flush">
                 <li class="list-group-item">
                   <div class="media">
@@ -738,9 +693,9 @@
 
 
     <!-- 맞춤 서비스 -->
-    <section>
+    <section class="bg-tint">
       <div class="container">
-        <div class="row justify-content-center text-center">
+        <div class="row justify-content-center text-left">
           <div class="col-md-6 col-lg-6 mb-5">
             <div id="carousel_custom" class="carousel slide" data-ride="carousel" data-interval="2000">
               <div class="carousel-inner">
@@ -761,9 +716,9 @@
           </div>
 
           <div class="col-md-6 col-lg-6 mb-5">
-            <h2 class="display-5" data-aos="fade-up" data-aos-delay="100"><b>AQR<sup style="font-size:14px;vertical-align: 6px;">®</sup> 맞춤 서비스</b></h2>
+            <h2 class="display-5" data-aos="fade-up" data-aos-delay="100">AQR<sup style="font-size:14px;vertical-align: 6px;">®</sup> <span class="accent">맞춤 서비스</span></h2>
             <span class="lead" data-aos="fade-up" data-aos-delay="200">업종과 송금 목적에 맞춘 디자인과 기능을 사용하세요.</span>
-            <div class="card w-75 mx-auto mt-5 text-left" data-aos="fade-up">
+            <div class="card aqr-numbered w-100 mt-4 mb-4 text-left" data-aos="fade-up">
               <ul class="list-group list-group-flush">
                 <li class="list-group-item">
                   <div class="media">
@@ -798,18 +753,16 @@
     </section>
     
 <!-- 사용방법 더 알아보기 -->
-    <section id="url_detail">
+    <section id="url_detail" class="bg-tint">
       <div class="container" id="use_detail">
-        <div class="row justify-content-center text-center">
-          <div class="col-12 col-lg-8 mt-3">
+        <div class="row">
+          <div class="col-12 col-lg-4 aqr-sticky-head">
             <span class="title-decorative" data-aos="fade-up" data-aos-delay="10">The QR of QRs, The link of
               links</span>
-            <h2 class="display-5" data-aos="fade-up" data-aos-delay="100"><b>AQR<sup style="font-size:14px;vertical-align: 10px;">®</sup>, 더 알아보기</b></h2>
+            <h2 class="display-5" data-aos="fade-up" data-aos-delay="100">AQR<sup style="font-size:14px;vertical-align: 10px;">®</sup>, <span class="accent">더 알아보기</span></h2>
             <span class="lead" data-aos="fade-up" data-aos-delay="200">자세한 사용방법이 궁금하세요?</span>
           </div>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-12 col-lg-8 mt-3 bg-white">
+          <div class="col-12 col-lg-8 mt-3">
             <div class="accordion" id="accordion-1" data-children=".accordion-item">
 
               <div class="accordion-item">
@@ -1474,7 +1427,7 @@
       <div class="container">
         <div class="row justify-content-center text-center section-intro">
           <div class="col-12 col-md-8 col-lg-7 mt-3">
-            <h2 class="display-5" data-aos="fade-up" data-aos-delay="100"><b>가격</b></h2>
+            <h2 class="display-5" data-aos="fade-up" data-aos-delay="100">가격</h2>
           </div>
         </div>
 
@@ -1696,7 +1649,7 @@
     </section>
 
     <!-- animation -->
-    <section>
+    <section class="bg-tint">
       <div class="container">
         <div class="row justify-content-center">
           <div class="col-12 col-sm-9 py-1 d-flex align-items-center justify-content-end">
@@ -1740,7 +1693,7 @@
     </section>
     <!-- end animation -->
 
-    <section>
+    <section class="bg-tint">
       <div class="container">
         <div class="row justify-content-center text-center flex-row-reverse">
 
@@ -1807,7 +1760,7 @@
           </div>
 
           <div class="col-md-6 col-lg-6">
-            <h2 class="display-5" data-aos="fade-up" data-aos-delay="100"><b>AQR<sup style="font-size:14px;vertical-align: 6px;">®</sup> 플레이트</b></h2>
+            <h2 class="display-5" data-aos="fade-up" data-aos-delay="100">AQR<sup style="font-size:14px;vertical-align: 6px;">®</sup> <span class="accent">플레이트</span></h2>
             <span class="lead" data-aos="fade-up" data-aos-delay="200">세련되고 깔끔하게 AQR<sup style="font-size:5x !important;">®</sup>을 디스플레이하세요.</span>            
 
             <a class="btn btn-outline-success" style="width:190px;margin-bottom:10px;"
@@ -1823,11 +1776,11 @@
 
 
     <!-- 문의하기 -->
-    <section id="email-up">
+    <section id="email-up" class="bg-tint">
       <div class="container" data-aos="fade-up">
         <div class="row justify-content-center">
           <div class="col-lg-6 col-md-9 m-auto text-center">
-            <h2 class="display-5" data-aos="fade-up" data-aos-delay="100"><b>문의하기</b></h2>
+            <h2 class="display-5" data-aos="fade-up" data-aos-delay="100">문의하기</h2>
             <p class="lead" data-aos="fade-up" data-aos-delay="100">궁금하신 내용을 보내주세요.</p>
           </div>
         </div>
@@ -2035,6 +1988,7 @@
             </p>
           </div>
         </div>
+        <div class="aqr-footer-wordmark" aria-hidden="true"><span>AQR</span></div>
       </div>
     </footer>
 

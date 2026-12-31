@@ -1,0 +1,211 @@
+/* plates.css — 플레이트 소개 페이지(index / 2 / 3 / 4)를 AQR 공통 디자인에 맞춘다.
+   네 페이지가 같은 구조에 색 변수만 달랐으므로, 각 파일의 인라인 <style> 뒤에서
+   :root 변수와 모양(둥글기·그림자)만 덮으면 네 페이지가 한꺼번에 바뀐다.
+   사진과 레이아웃은 건드리지 않는다 — 파는 물건이 그림이기 때문이다.
+   본문 폭(860px)도 그대로 둔다. 넓히면 제품 사진이 확대되어 흐려진다. */
+
+:root {
+  /* 강조 — 브랜드 틸 */
+  --scarlet:      #1c8b7e;
+  --orange:       #1c8b7e;
+  --orange-lt:    #4fb3a5;
+  --amber:        #14655b;
+  --amber-pale:   #7fd4c7;   /* 어두운 바탕 위의 강조 */
+  --sage:         #1c8b7e;
+  --sage-lt:      #4fb3a5;
+
+  /* 바탕 — 종이색 대신 흰색과 아주 옅은 회색 */
+  --parchment:    #ffffff;
+  --parchment-md: #f8f9fc;
+  --parchment-dk: #e5e7eb;   /* 실선 */
+  --white:        #ffffff;
+
+  /* 글자 — 먹색 */
+  --ink:          #0f1319;
+  --ink-md:       #1f2937;
+  --ink-lt:       #6b7280;
+}
+
+/* ── 제목 ──────────────────────────────────────────────────── */
+.hero h1 {
+  font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.16;
+}
+
+.ttl,
+.cta h2 {
+  font-size: clamp(1.5rem, 1.05rem + 1.5vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.ap-right h4,
+.vcard-info h3,
+.fc h3,
+.sc h3 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* 작은 대문자 라벨 — 실선이 앞에 오도록 (공통 디자인의 eyebrow 와 같은 모양) */
+.lbl {
+  letter-spacing: 0.14em;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.lbl::after {
+  width: 28px;
+  height: 2px;
+  background: var(--scarlet);
+}
+
+.showcase-body .lbl::after,
+.howto-video .lbl::after {
+  background: var(--amber-pale);
+}
+
+/* ── 상자: 둥근 모서리와 그림자 대신 가는 실선 ───────────────── */
+.fc,
+.flower-box,
+.coll-img-wrap,
+.vcard,
+.opt-card,
+.guide-card,
+.step1-row,
+.warn,
+.url-example,
+.step1-url-text,
+.video-wrap,
+.product-img-wrap {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.fc {
+  background: #fff;
+  border: 1px solid var(--parchment-dk);
+  border-top-width: 3px;
+}
+
+.fc:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.fc-num {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--scarlet);
+  margin-bottom: 10px;
+}
+
+.vcard {
+  border: 1px solid var(--parchment-dk);
+}
+
+.vcard:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.vcard.active .vcard-info { background: rgba(28, 139, 126, 0.92); }
+.vcard.active .vcard-icon { background: rgba(28, 139, 126, 0.07); }
+
+.coll-img-wrap {
+  border: 1px solid var(--parchment-dk);
+}
+
+.concept-quote {
+  background: var(--parchment-md);
+  border-left: 3px solid var(--scarlet);
+}
+
+.snum {
+  box-shadow: none;
+}
+
+.cta-btn,
+.cta-btn:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+.cta-btn {
+  font-weight: 700;
+}
+
+/* 어두운 바탕 위의 작은 태그들 */
+.kw {
+  background: rgba(28, 139, 126, 0.16);
+  border-color: rgba(79, 179, 165, 0.34);
+}
+
+.vtag {
+  background: rgba(28, 139, 126, 0.16);
+  border-color: rgba(79, 179, 165, 0.30);
+}
+
+.otag {
+  color: var(--amber-pale);
+}
+
+/* ── 표 ────────────────────────────────────────────────────── */
+.stbl th {
+  background: var(--scarlet);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ── 흰 바탕 위에서 읽히도록 ───────────────────────────────── */
+.artwork-credit {
+  opacity: 1;
+  color: var(--ink-lt);
+}
+
+.ap-right .bio {
+  color: var(--ink-lt);
+}
+
+.sc a {
+  border-bottom-color: rgba(28, 139, 126, 0.35);
+}
+
+.url-example {
+  background: var(--parchment-md);
+  border: 1px solid var(--parchment-dk);
+}
+
+.warn {
+  background: var(--parchment-md);
+  border: 1px solid var(--parchment-dk);
+  border-left: 3px solid var(--scarlet);
+}
+
+/* 어두운 영상 섹션 */
+.video-wrap {
+  border: 1px solid rgba(127, 212, 199, 0.28);
+}
+
+.video-caption a {
+  border-bottom-color: rgba(127, 212, 199, 0.45);
+}
+
+/* 사진 위 히어로 뱃지는 흰 글씨라야 밝은 사진에서도 읽힌다 */
+.hero-badge {
+  color: #fff;
+}
+
+.hero-badge::before {
+  height: 2px;
+  background: var(--amber-pale);
+}
+
+/* 주문 유도 띠의 사진 위 그라데이션 — 금색 대신 틸 */
+.cta-overlay {
+  background: linear-gradient(to bottom, rgba(28, 139, 126, 0.45), rgba(15, 19, 25, 0.80));
+}

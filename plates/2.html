@@ -45,12 +45,9 @@
 <link rel="shortcut icon" href="/assets/img/favicon.ico" type="image/x-icon">
 <link rel="alternate" href="https://aqr.aplx.link/plates/2.html" hreflang="x-default">
 <link rel="canonical" href="https://aqr.aplx.link/plates/2.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Pretendard (SIL OFL) https://github.com/orioncactus/pretendard -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --scarlet:      #C93A08;
@@ -123,7 +120,7 @@ body{
   background:var(--amber);
 }
 .hero h1{
-  font-family:'Noto Serif KR',serif;
+  font-family:inherit;
   font-size:36px;
   font-weight:700;
   color:var(--white);
@@ -182,7 +179,7 @@ section{padding:72px 48px;}
   background:var(--orange-lt);
 }
 .ttl{
-  font-family:'Noto Serif KR',serif;
+  font-family:inherit;
   font-size:26px;
   font-weight:700;
   color:var(--ink);
@@ -218,7 +215,7 @@ section{padding:72px 48px;}
   justify-content:center;
 }
 .concept-quote{
-  font-family:'Noto Serif KR',serif;
+  font-family:inherit;
   font-size:17px;
   font-weight:400;
   color:var(--ink);
@@ -266,7 +263,7 @@ section{padding:72px 48px;}
 .fc:nth-child(3){border-top-color:var(--amber);}
 .fc:nth-child(4){border-top-color:var(--sage);}
 .fc-num{
-  font-family:'Noto Serif KR',serif;
+  font-family:inherit;
   font-size:32px;
   font-weight:700;
   color:var(--parchment-dk);
@@ -366,7 +363,7 @@ section{padding:72px 48px;}
   content:'능소화';
   position:absolute;
   right:-8px;top:-12px;
-  font-family:'Noto Serif KR',serif;
+  font-family:inherit;
   font-size:88px;
   font-weight:700;
   color:rgba(255,255,255,0.025);
@@ -382,7 +379,7 @@ section{padding:72px 48px;}
   margin-bottom:16px;
 }
 .flower-box p{
-  font-family:'Noto Serif KR',serif;
+  font-family:inherit;
   font-size:16.5px;
   font-weight:400;
   color:rgba(253,250,245,0.88);
@@ -419,7 +416,7 @@ section{padding:72px 48px;}
 .ap-left{
   writing-mode:vertical-rl;
   text-orientation:mixed;
-  font-family:'Noto Serif KR',serif;
+  font-family:inherit;
   font-size:14px;
   font-weight:700;
   color:var(--scarlet);
@@ -428,7 +425,7 @@ section{padding:72px 48px;}
   border-right:2px solid var(--parchment-dk);
 }
 .ap-right h4{
-  font-family:'Noto Serif KR',serif;
+  font-family:inherit;
   font-size:18px;
   font-weight:700;
   color:var(--ink);
@@ -565,7 +562,7 @@ section{padding:72px 48px;}
 }
 .vcard-info{padding:16px 20px 22px;background:var(--ink);}
 .vcard-info h3{
-  font-family:'Noto Serif KR',serif;
+  font-family:inherit;
   font-size:15px;
   font-weight:700;
   color:var(--amber-pale);
@@ -696,7 +693,7 @@ section{padding:72px 48px;}
   margin-bottom:18px;
 }
 .cta h2{
-  font-family:'Noto Serif KR',serif;
+  font-family:inherit;
   font-size:26px;font-weight:700;
   color:var(--white);line-height:1.65;
   margin-bottom:14px;
@@ -917,6 +914,7 @@ section{padding:72px 48px;}
   .video-wrap{max-width:280px;}
 }
 </style>
+<link rel="stylesheet" href="plates.css?v=20261231_02">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -959,7 +957,7 @@ section{padding:72px 48px;}
 <script>
 (function(){
   var cur = location.pathname.split('/').pop() || 'index.html';
-  var colorMap = {'index.html':'#9a7208','2.html':'#C93A08','3.html':'#d04070'};
+  var colorMap = {'index.html':'#1c8b7e','2.html':'#1c8b7e','3.html':'#1c8b7e'};
   document.querySelectorAll('#plates-nav a').forEach(function(a){
     var href = a.getAttribute('href');
     if(href === cur){
