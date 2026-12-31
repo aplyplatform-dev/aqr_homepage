@@ -55,6 +55,7 @@
     <link href="assets/css/entypo.css" rel="stylesheet" type="text/css" media="all" />
     <link href="assets/css/theme.css" rel="stylesheet" type="text/css" media="all" />
     <link href="assets/css/custom.css" rel="stylesheet" type="text/css" media="all" />
+    <link href="assets/css/polish.css" rel="stylesheet" type="text/css" media="all" />
     <link href="assets/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"></script>
     <style>
@@ -132,9 +133,8 @@
                 AQR 서비스의 이용약관을 위반하는 AQR 서비스 페이지를 신고해주세요. 신속히 검토하겠습니다.<br><br>
                 <a href="javascript:showService();" style="word-break:keep-all;color:#fff;">이용약관 ></a>
               </span>
-              </span>
             </div>
-            <div class="col-12 col-md-6">
+            <div class="col-12 col-md-6 text-center text-sm-left">
               <h1 class="h1 font-weight-bolder" data-aos="fade-up" data-aos-delay="50">The QR of QRs,<br />The Link of Links</h1>
             </div>
           </div>
@@ -164,21 +164,21 @@
                 <div class="form-group">                  
                   <input type="checkbox" id="form_contact_min_type_1" name="form_contact_min_type_1" value="신고하기" style="display:none;" checked>                  
                   
-                  <label for="form_email">이메일 주소</label>
+                  <label for="form_contact_email">이메일 주소</label>
                   <input class="form-control" type="text" name="form_contact_email" id="form_contact_email" placeholder="이메일 주소" required="">
                   <p class="help-block text-danger"></p>
                 </div>
               </div>
               <div class="col-lg-6">
                 <div class="form-group">
-                  <label for="form_url">서비스 페이지 URL</label>
+                  <label for="form_contact_url">서비스 페이지 URL</label>
                   <input class="form-control" type="text" name="form_contact_url" id="form_contact_url" placeholder="http://aq.gy/f/abcde" required="">
                   <p class="help-block text-danger"></p>
                 </div>
               </div>
               <div class="col-md-12">
                 <div class="form-group">
-                  <label for="form_url">신고 사항</label>
+                  <label for="form_contact_content">신고 사항</label>
                   <textarea class="form-control" name="form_contact_content" id="form_contact_content" rows="7" placeholder="자세하게 작성부탁드립니다." required=""></textarea>
                   <p class="help-block text-danger"></p>
                 </div>
@@ -261,7 +261,7 @@
         <div class="container">
           <div class="row" >
             <div class="position-fixed" style="bottom:35px; right:15px;">
-              <a href="https://mkt.shopping.naver.com/link/6812499d62fffc0a4a49f90c" target="_blank" class="btn btn-primary align-items-center d-inline-flex justify-content-center text-small font-weight-bold" style="width:5.4rem; height:5.2rem; border-radius:28px; box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.1) 0px 4px 6px, rgba(0, 0, 0, 0.15) 0px 8px 30px;">플레이트<br />구매하기</a>  
+              <a href="https://mkt.shopping.naver.com/link/6812499d62fffc0a4a49f90c" target="_blank" class="btn btn-success align-items-center d-inline-flex justify-content-center text-small font-weight-bold" style="width:5.4rem; height:5.2rem; border-radius:28px; box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.1) 0px 4px 6px, rgba(0, 0, 0, 0.15) 0px 8px 30px;">플레이트<br />구매하기</a>  
             </div>
           </div>  
         </div>
@@ -271,7 +271,7 @@
         <div class="container">
           <div class="row justify-content-center" >
             <div class="col-12 position-fixed" style="bottom:12px;">
-              <a href="//aplx.link/register" class="btn btn-primary btn-lg btn-block rounded-pill text-center">무료로 가입하기</a>
+              <a href="//aplx.link/register" class="btn btn-success btn-lg btn-block rounded-pill text-center">무료로 가입하기</a>
             </div>
           </div>  
         </div>
@@ -291,7 +291,7 @@
             <span id="AAPI_askModalContent"></span>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-primary" type="button" data-dismiss="modal" id="AAPI_askModalOKButton">확인</button>
+            <button class="btn btn-success" type="button" data-dismiss="modal" id="AAPI_askModalOKButton">확인</button>
           </div>
         </div>
       </div>
@@ -348,7 +348,7 @@
     <!-- Scripts-->    
     <script type="text/javascript" src="assets/js/jquery.youtube-background.js"></script>
     <script type="text/javascript" src="https://home.aply.biz/assets/js/aplyServices.js?v=20250131_01"></script>
-    <script type="text/javascript" src="assets/js/handler.js?v=20250131_01"></script>
+    <script type="text/javascript" src="assets/js/handler.js?v=20261231_01"></script>
     <script>
       $(function() {
         AAPI_setContactForm("aqrreport");

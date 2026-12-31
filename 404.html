@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>  
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -100,7 +100,19 @@ body {
 }
 
 .notfound a:hover {
-  opacity: 0.8;
+  opacity: 0.85;
+}
+
+.notfound a.btn-primary-404 {
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px rgba(28, 139, 126, 0.9);
+}
+
+.notfound a.btn-ghost-404 {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 6px;
 }
 
 @media only screen and (max-width: 767px) {
@@ -121,12 +133,12 @@ body {
 
     <div class="notfound">
       <div class="notfound-404"><h1>404</h1></div>
-      <h2>Oops! This Page Could Not Be Found</h2>
-      <p style="color:#fff;">Sorry but the page you are looking for does not exist, have been removed. name changed or is temporarily unavailable</p>
-      <a href="https://aply.biz">GO TO HOMEPAGE</a> <a href="javascript:history.back();">BACK</a>
+      <h2>페이지를 찾을 수 없습니다</h2>
+      <p style="color:#fff;">주소가 바뀌었거나 삭제된 페이지입니다. 주소를 다시 확인해 주세요.</p>
+      <a class="btn-primary-404" href="https://aply.biz">홈으로 가기</a> <a class="btn-ghost-404" href="javascript:history.back();">이전 페이지</a>
       <br><br>
       <div class="copyright" style="color:#fff;">
-        <p><img src="https://home.aply.biz/assets/img/logo_white.png" width="35px" alt="APLY"> © 2018 APLY Inc. All rights reserved.</p>
+        <p><img src="https://home.aply.biz/assets/img/logo_white.png" width="35px" alt="APLY"> © APLY Inc. All rights reserved.</p>
       </div>
   </div>
 </div>

@@ -57,6 +57,7 @@
   <link href="assets/css/entypo.css" rel="stylesheet" type="text/css" media="all" />
   <link href="assets/css/theme.css" rel="stylesheet" type="text/css" media="all" />
   <link href="assets/css/custom.css" rel="stylesheet" type="text/css" media="all" />
+  <link href="assets/css/polish.css" rel="stylesheet" type="text/css" media="all" />
   <link href="assets/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"></script>
   <style>
@@ -85,20 +86,22 @@
       accent-color: #1c8b7e;
     }
 
-    body,
-    span,
-    div,
+    /* 제목만 브랜드 틸. body / span / div / h6 까지 틸이라 본문·목록이 전부
+       같은 색으로 깔리면서 위계가 사라져 있었다. 본문은 theme 의 먹색으로 돌린다. */
     h2,
     h3,
     h4,
     h5,
-    h6,
     .h1,
     .h2,
     .h3,
     .h4,
-    .h5,
-    .h6 {
+    .h5 {
+      color: #1c8b7e;
+    }
+
+    /* FAQ 질문은 펼침 제목 겸 링크다 — 틸 유지 */
+    .accordion-item > a h6 {
       color: #1c8b7e;
     }
   </style>
@@ -142,7 +145,7 @@
       <div class="container">
         <nav class="navbar navbar-expand-lg">
           <a class="navbar-brand m-0" href="index.html">
-            <img class="navbar-logo navbar-logo-light" src="assets/img/logo-aqr1.png" alt="AQR" />
+            <img class="navbar-logo navbar-logo-light" src="assets/img/logo-aqr2.png" alt="AQR" />
             <img class="navbar-logo navbar-logo-dark" src="assets/img/logo-aqr1.png" alt="AQR" />            
           </a>
           <sup style="vertical-align: 9px;height:7px; color:#1c8b7e;">
@@ -254,7 +257,7 @@
       </div>
     </section>
 
-    <section class="bg-white fullwidth-split" id="supported_services">
+    <section class="bg-white" id="supported_services">
       <div class="container-fluid">
         <div class="row justify-content-center text-center">
           <div class="col-12 col-lg-8 mt-3">
@@ -1473,21 +1476,21 @@
           <div class="col-lg-6">
             <div class="form-group">
               <input class="form-control" type="text" name="form_contact_phone" id="form_contact_phone"
-                placeholder="전화번호(-없이 입력해주세요)" required="" pattern="\d+">
+                aria-label="전화번호" placeholder="전화번호(-없이 입력해주세요)" required="" pattern="\d+">
               <p class="help-block text-danger"></p>
             </div>
           </div>
           <div class="col-lg-6">
             <div class="form-group">
               <input class="form-control" type="text" name="form_contact_email" id="form_contact_email"
-                placeholder="이메일 주소" required="">
+                aria-label="이메일 주소" placeholder="이메일 주소" required="">
               <p class="help-block text-danger"></p>
             </div>
           </div>
           <div class="col-md-12">
             <div class="form-group">
               <textarea class="form-control" name="form_contact_content" id="form_contact_content" rows="7"
-                placeholder="문의 내용" required=""></textarea>
+                aria-label="문의 내용" placeholder="문의 내용" required=""></textarea>
               <p class="help-block text-danger"></p>
             </div>
           </div>
@@ -1663,7 +1666,7 @@
   <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
   <script type="text/javascript" src="assets/js/jquery.youtube-background.js"></script>
   <script type="text/javascript" src="https://home.aply.biz/assets/js/aplyServices.js?v=20250908_01"></script>
-  <script type="text/javascript" src="assets/js/handler.js?v=20250131_01"></script>
+  <script type="text/javascript" src="assets/js/handler.js?v=20261231_01"></script>
   <script type="text/javascript" src="assets/js/aqr-price.js?v=20261031_01"></script>
   <script>
     $(async function () {

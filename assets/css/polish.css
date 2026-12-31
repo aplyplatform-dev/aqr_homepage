@@ -1,0 +1,46 @@
+/* polish.css — 화면 다듬기용 보정 레이어.
+   theme.css / custom.css 는 socialform 등 범위 밖 페이지도 함께 쓰므로 건드리지 않는다.
+   이 파일은 index / help / report / widget-howto 에서만 로드한다. */
+
+/* theme 기본값인 회갈색 그라데이션(#797877→#746e61)을 AQR 브랜드 틸로.
+   흰 글씨 대비 4.3:1 → 6.3:1 이상으로 올라간다. */
+.bg-gradient {
+  background: linear-gradient(135deg, #123d38 0%, #1c6b61 100%);
+}
+
+/* 단계 번호: 흰 글씨 + #ced4da 배경은 1.6:1 로 거의 안 보였다. */
+.step-circle {
+  background: #1c8b7e;
+}
+
+/* 히어로 바로 아래 '여백 섹션'이 빈 채로 6rem 을 먹고 세로줄만 남겼다.
+   내용이 있는 split 섹션은 :empty 가 아니므로 영향받지 않는다. */
+.fullwidth-split-text:empty {
+  padding: 1.75rem 0;
+  border: 0 !important;
+}
+
+/* 좁은 화면에서 제목·본문이 "주세 / 요." 처럼 끊겼다.
+   body 에는 keep-all 이 있지만 제목류에는 상속이 끊긴 곳이 있다. */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.display-1, .display-2, .display-3, .display-4, .display-5,
+.lead {
+  word-break: keep-all;
+}
+
+h1, h2, h3,
+.h1, .h2, .h3,
+.display-1, .display-2, .display-3, .display-4, .display-5 {
+  text-wrap: balance;
+}
+
+/* 어두운 히어로 위의 로고는 흰색(logo-aqr2)으로 바꿨다. 옆의 ® 도 같이 맞춘다.
+   스크롤해서 흰 네비게이션으로 바뀌면(.position-fixed) 다시 틸로 되돌린다. */
+.navbar-brand + sup {
+  color: #fff !important;
+}
+
+.position-fixed .navbar-brand + sup {
+  color: #1c8b7e !important;
+}

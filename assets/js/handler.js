@@ -175,6 +175,10 @@ $(function () {
         AAPI_GA_EVENT("btn_register_in_floating", CUR_PAGE, "click");
     });
 
+    $("#btn_register_in_hero").click(function() {
+        AAPI_GA_EVENT("btn_register_in_hero", CUR_PAGE, "click");
+    });
+
     $("#btn_support_apps_in_index").click(function() {
         AAPI_GA_EVENT("btn_support_apps_in_index", CUR_PAGE, "click");
     });

@@ -25,7 +25,8 @@ body {
 
 /* === Page Header === */
 .page-header {
-  background: linear-gradient(135deg, rgba(30, 58, 138, 0.57) 0%, rgba(76, 29, 149, 0.55) 100%);
+  /* 뒤 사진이 글자와 경쟁해 제목·부제가 읽히지 않았다. 사진은 질감으로만 남긴다. */
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.82) 0%, rgba(76, 29, 149, 0.8) 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -53,7 +54,7 @@ body {
 
 .header-sub {
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.88);
   margin: 0;
 }
 
@@ -332,7 +333,7 @@ input[type="number"] { -moz-appearance: textfield; }
 }
 
 .file-upload-hint {
-  color: #9ca3af;
+  color: #6b7280;
   font-size: 0.78rem;
 }
 
@@ -371,7 +372,7 @@ input[type="number"] { -moz-appearance: textfield; }
 .summary-table th {
   width: 42%;
   background: #f3f4f6;
-  color: #6b7280;
+  color: #4b5563;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -681,7 +682,10 @@ input[type="number"] { -moz-appearance: textfield; }
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
-  padding: 0 0 0 0.3rem;
+  padding: 0;
+  margin-left: 0.3rem;
+  min-width: 44px;
+  min-height: 44px;
   opacity: 0.7;
 }
 
